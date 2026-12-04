@@ -4,7 +4,8 @@ import { makeTestSql } from '../../../test/pglite'
 import { thailandTrip } from '../../../test/trips'
 import type { Expense } from '../expense'
 import type { SessionUser } from './session'
-import { createSqlExpenseStore } from './store'
+import { createSqlExpenseStore, type ExpenseStore } from './store'
+import { MAX_BODY_BYTES } from './http'
 import { makeTripRoutes, type TripRoutes } from './trip-routes'
 import { createTripStore, type TripRecord, type TripStore } from './trip-store'
 
@@ -28,6 +29,7 @@ const spend = {
 
 let close: () => Promise<void>
 let trips: TripStore
+let expenses: ExpenseStore
 let routes: TripRoutes
 let user: SessionUser | null
 
@@ -53,11 +55,8 @@ beforeEach(async () => {
   const db = await makeTestSql()
   close = db.close
   trips = createTripStore(db.sql)
-  routes = makeTripRoutes(() => ({
-    getUser: async () => user,
-    trips,
-    expenses: createSqlExpenseStore(db.sql),
-  }))
+  expenses = createSqlExpenseStore(db.sql)
+  routes = makeTripRoutes(() => ({ getUser: async () => user, trips, expenses }))
   user = null
 })
 
@@ -211,5 +210,75 @@ describe('trips API rules', () => {
       trip(created.id),
     )
     expect(res.status).toBe(422)
+  })
+})
+
+describe('trips API limits', () => {
+  const small = { tripsPerUser: 2, expensesPerTrip: 2, membersPerTrip: 2 }
+  const limited = () =>
+    makeTripRoutes(() => ({ getUser: async () => user, trips, expenses }), small)
+  const newTrip = (r: TripRoutes) =>
+    r.trips.POST(req('POST', { trip: thailandTrip, personId: 'asha' }))
+
+  it('refuses a request body over the size limit', async () => {
+    const created = await createTrip()
+    const huge = { ...spend, padding: 'x'.repeat(MAX_BODY_BYTES) }
+    const res = await routes.expenses.POST(req('POST', huge), trip(created.id))
+    expect(res.status).toBe(413)
+    expect(((await res.json()) as { error: string }).error).toMatch(/too large/i)
+  })
+
+  it('caps the trips one person owns, archived ones included', async () => {
+    const r = limited()
+    user = ALICE
+    const first = (await (await newTrip(r)).json()) as { trip: TripRecord }
+    await r.trip.PATCH(req('PATCH', archive), trip(first.trip.id))
+    expect((await newTrip(r)).status).toBe(201)
+    const refused = await newTrip(r)
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: string }).error).toMatch(/2 trips/)
+  })
+
+  it('does not count trips someone was only invited to', async () => {
+    const r = limited()
+    user = ALICE
+    const made = await Promise.all([newTrip(r), newTrip(r)])
+    for (const res of made) {
+      const { trip: owned } = (await res.json()) as { trip: TripRecord }
+      await trips.addMember(owned.id, BOB.email, null)
+    }
+    user = BOB
+    expect((await newTrip(r)).status).toBe(201)
+  })
+
+  it('caps expenses per trip but still accepts a repeat of a saved one', async () => {
+    const r = limited()
+    user = ALICE
+    const made = (await (await newTrip(r)).json()) as { trip: TripRecord }
+    const id = crypto.randomUUID()
+    expect((await r.expenses.POST(req('POST', { ...spend, id }), trip(made.trip.id))).status).toBe(
+      201,
+    )
+    expect((await r.expenses.POST(req('POST', spend), trip(made.trip.id))).status).toBe(201)
+    const refused = await r.expenses.POST(req('POST', spend), trip(made.trip.id))
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: string }).error).toMatch(/2 expenses/)
+    // An offline phone re-sending one the server already has must not be told it failed.
+    expect((await r.expenses.POST(req('POST', { ...spend, id }), trip(made.trip.id))).status).toBe(
+      201,
+    )
+  })
+
+  it('caps members per trip but lets the owner re-add someone already on it', async () => {
+    const r = limited()
+    user = ALICE
+    const made = (await (await newTrip(r)).json()) as { trip: TripRecord }
+    const invite = (email: string) =>
+      r.members.POST(req('POST', { email, personId: null }), trip(made.trip.id))
+    expect((await invite(BOB.email)).status).toBe(201)
+    const refused = await invite('carol@example.org')
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: string }).error).toMatch(/2 people/)
+    expect((await invite('B.O.B+trip@gmail.com')).status).toBe(201)
   })
 })

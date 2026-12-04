@@ -25,6 +25,8 @@ export class StorageNotConfiguredError extends Error {
 /** Expenses of one trip at a time; every call is scoped by `tripId`. */
 export interface ExpenseStore {
   list(tripId: string): Promise<Expense[]>
+  /** How many expenses the trip has, and whether `id` (if given) is one of them. */
+  count(tripId: string, id?: string): Promise<{ total: number; has: boolean }>
   /** Idempotent when `id` is given: a repeat in the same trip returns the stored row. */
   create(tripId: string, input: ExpenseInput, id?: string): Promise<Expense>
   update(tripId: string, id: string, input: ExpenseInput): Promise<Expense>
@@ -64,6 +66,13 @@ export const createSqlExpenseStore = (sql: SqlTag): ExpenseStore => ({
     const rows = await sql<ExpenseRow>`
       SELECT * FROM expenses WHERE trip_id = ${tripId} ORDER BY spent_at DESC`
     return rows.map(fromRow)
+  },
+
+  async count(tripId, id) {
+    const rows = await sql<{ total: number; has: boolean }>`
+      SELECT count(*)::int AS total, coalesce(bool_or(id = ${id ?? null}), false) AS has
+      FROM expenses WHERE trip_id = ${tripId}`
+    return { total: Number(rows[0].total), has: Boolean(rows[0].has) }
   },
 
   async create(tripId, input, id = randomUUID()) {

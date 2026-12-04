@@ -5,6 +5,8 @@
 **Your itinerary, tonight's stay and one shared expense list for everyone on the trip.
 Works offline, in any country, on any phone.**
 
+**[Try it at trip.wardenlabs.in](https://trip.wardenlabs.in)**: free, sign in with Google.
+
 </div>
 
 Trip Spends is a free, open-source web app for travelling together. Bring in your itinerary
