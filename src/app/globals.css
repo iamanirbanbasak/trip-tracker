@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* The app is always dark, so shadcn's dark: variants always apply. */
+@custom-variant dark (&:where(*));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sea: var(--sea);
+  --color-sea-soft: var(--sea-soft);
+  --color-ink-soft: var(--ink-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * shadcn/ui "neutral" dark theme (official values), on near-black. Primary is
+ * shadcn's near-white; money uses shadcn's dark-theme emerald (chart-2).
+ */
+:root {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sea: oklch(0.696 0.17 162.48);
+  --sea-soft: oklch(0.696 0.17 162.48 / 10%);
+  --ink-soft: oklch(0.85 0 0);
+  --surface: oklch(0.175 0 0);
+  --surface-raised: oklch(0.205 0 0);
+  --surface-edge: oklch(1 0 0 / 10%);
+  /* Categorical slots in fixed order (reference palette, dark steps). */
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  --chart-5: #d55181;
+  --chart-6: #0ca30c;
+  --chart-7: #9085e9;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+    background: var(--background);
+    -webkit-tap-highlight-color: transparent;
+    /* Keep iOS from inflating text on rotation. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Safety net: nothing may widen the page sideways (clip keeps sticky working). */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /* No 300 ms double-tap-zoom delay on controls. */
+  button,
+  a,
+  [role='radio'],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  body {
+    @apply text-foreground;
+    background: var(--background);
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+@layer components {
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--surface-edge);
+  }
+  .surface-raised {
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-edge);
+  }
+  /* A chosen option: shadcn's solid primary, like a pressed toggle. */
+  .selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  /* Draws the eye without being a selection: the current plan item, this phone's person. */
+  .highlight {
+    background: oklch(1 0 0 / 6%);
+    border: 1px solid oklch(1 0 0 / 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

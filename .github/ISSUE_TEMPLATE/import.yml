@@ -1,0 +1,18 @@
+name: Itinerary didn't import well
+description: The AI answer couldn't be read, or the trip came out wrong
+labels: [import]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Remove all personal details first** — names, emails, phone numbers, booking and ticket
+        numbers, passport numbers. Replace them with made-up ones.
+  - type: textarea
+    attributes:
+      label: What went wrong
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The AI's answer (with personal details removed)
+      render: json

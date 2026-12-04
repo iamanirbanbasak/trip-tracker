@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "name": "Thailand trip",
+  "homeTimeZone": "Asia/Kolkata",
+  "homeCurrency": "INR",
+  "zoneNames": {
+    "Asia/Kolkata": "India",
+    "Asia/Bangkok": "Thai"
+  },
+  "people": [
+    {
+      "id": "asha",
+      "name": "Asha"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "THB",
+      "rateToHome": 2.85,
+      "entry": true
+    },
+    {
+      "code": "USD",
+      "rateToHome": 94.55,
+      "entry": true
+    },
+    {
+      "code": "INR",
+      "rateToHome": 1,
+      "entry": false
+    }
+  ],
+  "wallets": [
+    {
+      "id": "asha",
+      "label": "Asha's baht",
+      "shortLabel": "Asha ฿",
+      "currency": "THB",
+      "opening": 10000,
+      "owner": "asha"
+    },
+    {
+      "id": "ravi",
+      "label": "Ravi's baht",
+      "shortLabel": "Ravi ฿",
+      "currency": "THB",
+      "opening": 10000,
+      "owner": "ravi"
+    },
+    {
+      "id": "reserve",
+      "label": "USD safety reserve",
+      "shortLabel": "USD reserve",
+      "currency": "USD",
+      "entryCurrency": "USD",
+      "opening": 610,
+      "owner": null
+    },
+    {
+      "id": "card",
+      "label": "Travel card",
+      "shortLabel": "Travel card",
+      "currency": "INR",
+      "entryCurrency": "THB",
+      "opening": null,
+      "owner": null,
+      "note": "Zero forex markup. If the machine offers rupees or baht, pick baht."
+    }
+  ],
+  "categories": [
+    {
+      "id": "food",
+      "label": "Food",
+      "slot": 1
+    },
+    {
+      "id": "transport",
+      "label": "Travel",
+      "slot": 2
+    },
+    {
+      "id": "stay",
+      "label": "Stay",
+      "slot": 3
+    },
+    {
+      "id": "activities",
+      "label": "Fees & fun",
+      "slot": 4
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping",
+      "slot": 5
+    },
+    {
+      "id": "data",
+      "label": "SIM & data",
+      "slot": 6
+    },
+    {
+      "id": "misc",
+      "label": "Misc",
+      "slot": 7
+    }
+  ],
+  "legs": [
+    {
+      "kind": "flight",
+      "label": "TV 101",
+      "from": "Kolkata (CCU)",
+      "to": "Suvarnabhumi (BKK)",
+      "departAt": "2026-11-23T02:55:00+05:30",
+      "departZone": "Asia/Kolkata",
+      "arriveAt": "2026-11-23T07:00:00+07:00",
+      "arriveZone": "Asia/Bangkok",
+      "note": "Delayed from 00:50"
+    },
+    {
+      "kind": "flight",
+      "label": "TV 102",
+      "from": "Suvarnabhumi (BKK)",
+      "to": "Kolkata (CCU) T2",
+      "departAt": "2026-12-02T22:30:00+07:00",
+      "departZone": "Asia/Bangkok",
+      "arriveAt": "2026-12-02T23:50:00+05:30",
+      "arriveZone": "Asia/Kolkata"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-11-22",
+      "title": "Leave home tonight",
+      "place": "Kolkata",
+      "timeZone": "Asia/Kolkata",
+      "items": [
+        {
+          "label": "~20:30",
+          "at": 1230,
+          "text": "Leave home for Kolkata airport with passports, printouts, baht cash, TDAC QR codes"
+        },
+        {
+          "label": "21:50",
+          "at": 1310,
+          "text": "At CCU (3 hours before an international flight). Check in with the airline, drop bags, immigration"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Land, Pattaya day",
+      "place": "Bangkok → Pattaya",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "02:55",
+          "at": 175,
+          "text": "Depart Kolkata (TV 101, delayed from 00:50). Sleep on the flight",
+          "timeZone": "Asia/Kolkata"
+        },
+        {
+          "label": "07:00",
+          "at": 420,
+          "text": "Land Suvarnabhumi. Immigration (TDAC QR, bookings, cash ready), bags, activate eSIM"
+        },
+        {
+          "label": "~08:30",
+          "at": 510,
+          "text": "Quick breakfast at the airport, then the Roong Reuang coach to Pattaya from the Level 1 counter (Gate 8), ~130–170 THB pp, ~2 hrs"
+        },
+        {
+          "label": "~11:30",
+          "at": 690,
+          "text": "Arrive Pattaya, baht bus to Palm Court Hotel. Leave bags at the 24-hour desk, ask for early check-in"
+        },
+        {
+          "label": "~12:30",
+          "at": 750,
+          "text": "Easy walk to Pattaya Beach (~9 min), lunch"
+        },
+        {
+          "label": "14:00",
+          "at": 840,
+          "text": "Check in, shower, nap"
+        },
+        {
+          "label": "18:30",
+          "at": 1110,
+          "text": "Flight change admin (10 min, on hotel Wi-Fi): book 2 more nights at Lotus Garden for 30 Nov + 1 Dec on the Travel card, claim the the cancelled flight refund, screenshot the the airline TV 102 booking"
+        },
+        {
+          "label": "19:15",
+          "at": 1155,
+          "text": "Dinner on Soi Buakhao, right outside the hotel: pad kra pao, khao man gai or noodle soup at the street carts and shophouses, 50–80 THB a plate. Tree Town market on Soi Buakhao for cheap stalls"
+        },
+        {
+          "label": "20:30",
+          "at": 1230,
+          "text": "Optional: baht bus (10 THB pp, flag any blue songthaew heading to Beach Road) to see Beach Road and the Walking Street lights. Free to walk; skip the bars"
+        },
+        {
+          "label": "22:00",
+          "at": 1320,
+          "text": "Back at the hotel. Pack a day bag for Koh Larn: swimwear, towel, sunscreen, water, ~600 THB cash. Alarm for 06:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Koh Larn + Loy Krathong night",
+      "place": "Pattaya · Koh Larn",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "07:00",
+          "at": 420,
+          "text": "Quick 7-Eleven breakfast (toasties, yoghurt, coffee ~60–80 THB pp). Buy 2 big waters to carry"
+        },
+        {
+          "label": "07:30",
+          "at": 450,
+          "text": "Baht bus to Bali Hai Pier, south end of Walking Street (10–20 THB pp shared; agree the price before you get on if it is empty)"
+        },
+        {
+          "label": "08:00",
+          "at": 480,
+          "text": "Public ferry from Bali Hai: the Tawaen boat or the Na Baan boat, 30 THB pp, cash, ~45 min. Ignore the speedboat touts (much dearer)"
+        },
+        {
+          "label": "09:00",
+          "at": 540,
+          "text": "Tawaen Beach: swim, beach chairs ~50–100 THB if you want shade. Island songthaew/motorbike taxi ~30–40 THB pp between beaches"
+        },
+        {
+          "label": "12:00",
+          "at": 720,
+          "text": "Move to Samae Beach (quieter, clearer water). Lunch: fried rice or noodles ~80–120 THB a plate; whole seafood is pricey, ask first"
+        },
+        {
+          "label": "~14:30",
+          "at": 870,
+          "text": "Head back to the pier. Public ferry back (30 THB pp); last boats leave ~16:00–18:00, so ask the time on the way out. Leave early today for Loy Krathong"
+        },
+        {
+          "label": "16:00",
+          "at": 960,
+          "text": "Hotel: shower, rest, change. Buy krathongs on the walk to the beach: bread or banana-leaf ones, ~50–100 THB each"
+        },
+        {
+          "label": "18:30",
+          "at": 1110,
+          "text": "Loy Krathong (full moon tonight): float your krathongs on Pattaya Beach (Central Beach Road) or go to Jomtien for smaller crowds. Make a wish, light the candle. Skip the sky lanterns"
+        },
+        {
+          "label": "20:00",
+          "at": 1200,
+          "text": "Festival street food along Beach Road (grilled skewers 10–20 THB, mango sticky rice ~60–80 THB). Watch your phone and wallet in the crowd"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Slow Pattaya day",
+      "place": "Pattaya · Jomtien",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "Morning",
+          "at": 510,
+          "text": "Sleep in. Breakfast at a Soi Buakhao rice/porridge stall (jok ~40–50 THB), then the hotel pool"
+        },
+        {
+          "label": "11:00",
+          "at": 660,
+          "text": "Book tomorrow's Pattaya → Ban Phe minivan (~200–250 THB pp, or a van + ferry combo ~300–350 THB pp) at a travel counter or the hotel desk. Ask for hotel pickup around 09:00"
+        },
+        {
+          "label": "12:00",
+          "at": 720,
+          "text": "Baht bus to Jomtien (10–20 THB pp). Quieter beach, cheap lunch at the beach-road shophouses"
+        },
+        {
+          "label": "16:30",
+          "at": 990,
+          "text": "Big Buddha temple, Wat Phra Yai on Pratumnak Hill (free; cover shoulders and knees), then walk to the Pattaya viewpoint (Khao Phra Tamnak, free)"
+        },
+        {
+          "label": "~17:45",
+          "at": 1065,
+          "text": "Sunset over Pattaya Bay from the viewpoint"
+        },
+        {
+          "label": "Evening",
+          "at": 1140,
+          "text": "Cheap dinner back on Soi Buakhao, then pack for the island. Keep cash handy for tomorrow: ferry + 200 THB pp national park fee"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Pattaya → Koh Samet",
+      "place": "Ban Phe · Koh Samet",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "08:30",
+          "at": 510,
+          "text": "Check out of Palm Court (deadline 10:00) and collect the 400 THB security deposit back; then delete that 400 THB entry in this app"
+        },
+        {
+          "label": "09:00",
+          "at": 540,
+          "text": "Minivan to Ban Phe pier (~1–1.5 hrs). Snack and water before you board"
+        },
+        {
+          "label": "~11:00",
+          "at": 660,
+          "text": "Ferry to Na Dan pier: slow boat 50–70 THB (a return ticket is often cheaper), fast catamaran 150 THB. National park fee 200 THB pp, cash, keep the ticket"
+        },
+        {
+          "label": "~12:00",
+          "at": 720,
+          "text": "Walk ~3 minutes to Seaside Lodge; leave bags, check-in from 14:00. The desk may close at 18:00"
+        },
+        {
+          "label": "12:30",
+          "at": 750,
+          "text": "Lunch in Na Dan village near the pier (cheaper than the beachfront), ~60–100 THB a plate"
+        },
+        {
+          "label": "Afternoon",
+          "at": 840,
+          "text": "Check in, then Sai Kaew Beach (7 min walk): white sand, swimming. Free"
+        },
+        {
+          "label": "Night",
+          "at": 1170,
+          "text": "Dinner at the Na Dan night stalls, then the free fire shows at the Sai Kaew / Ao Phai beach bars (one drink each is enough)"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Koh Samet island day",
+      "place": "Koh Samet",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "09:00",
+          "at": 540,
+          "text": "Rent a scooter (~300 THB/day + ~100 THB fuel; photo the scratches first, wear helmets) or use songthaews. Head south: Ao Wong Duan, Ao Thian, Ao Kiu"
+        },
+        {
+          "label": "Midday",
+          "at": 720,
+          "text": "Lunch at Ao Wong Duan. Optional snorkel trip booked on the island (~500–700 THB pp, not in the budget)"
+        },
+        {
+          "label": "~17:45",
+          "at": 1065,
+          "text": "Sunset at Ao Prao, the west-facing beach"
+        },
+        {
+          "label": "Evening",
+          "at": 1140,
+          "text": "Return the scooter. Buy tomorrow's Ban Phe → Ekkamai bus ticket (or a ferry + bus combo) at a Na Dan travel counter"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Samet → Bangkok",
+      "place": "Koh Samet → Bangkok",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "Morning",
+          "at": 480,
+          "text": "Last swim at Sai Kaew or Ao Phai, breakfast on the beach"
+        },
+        {
+          "label": "~10:30",
+          "at": 630,
+          "text": "Check out of Seaside Lodge (deadline 11:00), walk to Na Dan pier"
+        },
+        {
+          "label": "~11:00",
+          "at": 660,
+          "text": "Ferry back to Ban Phe (slow boat 50–70 THB)"
+        },
+        {
+          "label": "~12:00",
+          "at": 720,
+          "text": "Coach Ban Phe → Ekkamai, Bangkok (~3.5 hrs, ~175 THB pp). Buy lunch to eat on board"
+        },
+        {
+          "label": "~16:00",
+          "at": 960,
+          "text": "BTS Ekkamai → Ratchathewi (same line, no change). Check in at Lotus Garden Hostel and confirm the 2 extra nights (30 Nov + 1 Dec)"
+        },
+        {
+          "label": "Evening",
+          "at": 1110,
+          "text": "Jodd Fairs night market (BTS to Asok, MRT to Rama 9) or street food near the hostel"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Chatuchak + MBK",
+      "place": "Bangkok",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "08:00",
+          "at": 480,
+          "text": "Free breakfast at Lotus Garden (served 08:00–11:00)"
+        },
+        {
+          "label": "08:45",
+          "at": 525,
+          "text": "BTS Ratchathewi → Mo Chit (~15 min)"
+        },
+        {
+          "label": "09:00–14:30",
+          "at": 540,
+          "text": "Chatuchak Weekend Market (Sunday is its last day this week). Lunch in the food sections. Bargain, and keep shopping to a fixed amount"
+        },
+        {
+          "label": "14:45",
+          "at": 885,
+          "text": "BTS Mo Chit → Siam, covered skywalk to MBK (~5 min)"
+        },
+        {
+          "label": "15:15–20:00",
+          "at": 915,
+          "text": "MBK Center — budget fashion, phone accessories, 6th-floor Craft Village. Food court dinner"
+        },
+        {
+          "label": "20:15",
+          "at": 1215,
+          "text": "BTS Siam → Ratchathewi"
+        },
+        {
+          "label": "21:00",
+          "at": 1260,
+          "text": "Relaxed night: no early flight any more. Charge phones for tomorrow’s Ayutthaya trip"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Ayutthaya day trip",
+      "place": "Bangkok · Ayutthaya",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "07:00",
+          "at": 420,
+          "text": "Early start; grab breakfast to go (hostel breakfast starts at 08:00). Carry water, hats, sunscreen; long trousers/skirt or a scarf for temples"
+        },
+        {
+          "label": "07:20",
+          "at": 440,
+          "text": "BTS Ratchathewi → Siam → Sala Daeng, MRT Si Lom → Hua Lamphong (~30 min, ~60 THB pp). Or take MRT to Bang Sue for Krung Thep Aphiwat"
+        },
+        {
+          "label": "~08:00",
+          "at": 480,
+          "text": "Train to Ayutthaya, ~1.5–2 hrs: 3rd-class ordinary train from Hua Lamphong ~15–20 THB pp, or the AC Bangkok CONNEX from Krung Thep Aphiwat (~50 THB pp). Check times at the counter"
+        },
+        {
+          "label": "~10:00",
+          "at": 600,
+          "text": "Ayutthaya station: walk to the river and take the little ferry across (~5 THB pp). Rent bicycles on the far side (~50–80 THB each for the day)"
+        },
+        {
+          "label": "10:30",
+          "at": 630,
+          "text": "Cycle the Historical Park: Wat Mahathat (Buddha head in the tree roots), Wat Ratchaburana, Wat Phra Si Sanphet. ~50 THB pp per temple, so pick 2–3"
+        },
+        {
+          "label": "12:30",
+          "at": 750,
+          "text": "Lunch: Ayutthaya boat noodles (kuay teow reua) ~20–40 THB a small bowl; order a few"
+        },
+        {
+          "label": "14:00",
+          "at": 840,
+          "text": "Optional: Wat Chaiwatthanaram across the river (~50 THB pp; tuk-tuk if too far to cycle, agree the price first). Otherwise free ruins like Wat Lokayasutharam (reclining Buddha)"
+        },
+        {
+          "label": "~16:00",
+          "at": 960,
+          "text": "Return the bikes, ferry back, train to Bangkok. Minivan from near the centre (~70–100 THB pp) is the backup"
+        },
+        {
+          "label": "Evening",
+          "at": 1140,
+          "text": "Easy dinner near the hostel (Petchaburi Rd / Pratunam street food). Mondays some Bangkok street stalls close, so the food courts are a fallback"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Old Bangkok + Chinatown",
+      "place": "Bangkok",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "08:00",
+          "at": 480,
+          "text": "Free breakfast at Lotus Garden (eat well, it saves lunch money)"
+        },
+        {
+          "label": "08:45",
+          "at": 525,
+          "text": "BTS Ratchathewi → Siam → Saphan Taksin (~45 THB pp). Walk to Sathorn pier"
+        },
+        {
+          "label": "09:15",
+          "at": 555,
+          "text": "Chao Phraya Express Boat, orange flag, to Tha Tien pier (N8), ~16 THB pp, ~25 min. The cheap river cruise — skip the tourist boat"
+        },
+        {
+          "label": "09:45",
+          "at": 585,
+          "text": "Wat Pho: the giant reclining Buddha (300 THB pp, includes a bottle of water). Cover shoulders and knees"
+        },
+        {
+          "label": "11:30",
+          "at": 690,
+          "text": "Cross-river ferry from Tha Tien (~5 THB pp) to Wat Arun (200 THB pp, optional on a tight budget: it looks best from the Tha Tien side anyway)"
+        },
+        {
+          "label": "12:30",
+          "at": 750,
+          "text": "Lunch near Tha Tien / Tha Maharaj, ~60–100 THB a plate. Walk past the Grand Palace walls and Sanam Luang (free; the inside is 500 THB pp, skip it)"
+        },
+        {
+          "label": "15:00",
+          "at": 900,
+          "text": "Rest in the shade, or walk/tuk-tuk to the Golden Mount (Wat Saket, ~100 THB pp) for city views around 16:30"
+        },
+        {
+          "label": "17:30",
+          "at": 1050,
+          "text": "MRT Sam Yot → Wat Mangkon (1 stop) to Chinatown"
+        },
+        {
+          "label": "18:00–21:00",
+          "at": 1080,
+          "text": "Yaowarat Road street food: share small plates (pork buns, noodles, grilled seafood, mango sticky rice), ~300–450 THB for two"
+        },
+        {
+          "label": "21:15",
+          "at": 1275,
+          "text": "MRT Wat Mangkon → Sukhumvit, BTS Asok → Siam → Ratchathewi. Start packing tonight"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Last day + fly home tonight",
+      "place": "Bangkok → Kolkata",
+      "timeZone": "Asia/Bangkok",
+      "items": [
+        {
+          "label": "08:00",
+          "at": 480,
+          "text": "Free breakfast at Lotus Garden. Finish packing; the airline web check-in for TV 102 (opens ~24 hrs before)"
+        },
+        {
+          "label": "09:30",
+          "at": 570,
+          "text": "Last cheap shopping in Pratunam (walkable): Platinum Fashion Mall and the street stalls, wholesale prices. Check your bag allowance first"
+        },
+        {
+          "label": "11:30",
+          "at": 690,
+          "text": "Check out of Lotus Garden (deadline 12:00). Leave bags at the desk until ~18:00"
+        },
+        {
+          "label": "12:30",
+          "at": 750,
+          "text": "Lunch, then a foot or Thai massage (~250–350 THB pp an hour at a street shop) or Lumphini Park (free; monitor lizards, shade)"
+        },
+        {
+          "label": "16:00",
+          "at": 960,
+          "text": "Spend the leftover baht on snacks and gifts at 7-Eleven / Big C. Keep ~200 THB for the train and airport water"
+        },
+        {
+          "label": "18:00",
+          "at": 1080,
+          "text": "Collect bags. BTS Ratchathewi → Phaya Thai (1 stop), then Airport Rail Link to Suvarnabhumi (~26 min, ~45 THB pp). Far cheaper than a 400 THB taxi"
+        },
+        {
+          "label": "19:30",
+          "at": 1170,
+          "text": "At Suvarnabhumi, 3 hrs before the 22:30 departure. the airline check-in (counters close ~1 hr before, by ~21:30), immigration, gate"
+        },
+        {
+          "label": "22:30",
+          "at": 1350,
+          "text": "Depart Bangkok Suvarnabhumi (BKK), the airline TV 102, economy, Boeing 737"
+        },
+        {
+          "label": "23:50",
+          "at": 1430,
+          "text": "Arrive Kolkata Netaji Subhas Chandra Bose Intl, Terminal 2 (2 h 50 m in the air). Home after midnight",
+          "timeZone": "Asia/Kolkata"
+        }
+      ]
+    }
+  ],
+  "stays": [
+    {
+      "id": "palm-court",
+      "name": "Palm Court Hotel",
+      "area": "Soi Buakhao, Central Pattaya",
+      "address": "Palm Court Hotel, Soi Buakhao, Pattaya, Chon Buri, Thailand",
+      "nights": ["2026-11-23", "2026-11-24", "2026-11-25"],
+      "checkIn": "14:00",
+      "checkOut": "10:00",
+      "checkOutDate": "2026-11-26",
+      "room": "2 dorm beds (pods)",
+      "perks": "Pool, 24-hour desk, luggage storage, ~9 min walk to the beach",
+      "watchOut": "You arrive ~09:30 but check-in is 14:00: ask for early check-in and leave bags."
+    },
+    {
+      "id": "seaside-lodge",
+      "name": "Seaside Lodge",
+      "area": "Na Dan, Koh Samet",
+      "address": "1 Beach Road, Koh Samet, Rayong, Thailand",
+      "nights": ["2026-11-26", "2026-11-27"],
+      "checkIn": "14:00",
+      "checkOut": "11:00",
+      "checkOutDate": "2026-11-28",
+      "room": "One twin room",
+      "perks": "AC, free water, café; 3 min walk from Na Dan pier, 7 min to Sai Kaew Beach",
+      "watchOut": "The desk may close at 18:00 (one site says 20:00), so check in before then."
+    },
+    {
+      "id": "lotus-garden",
+      "name": "Lotus Garden Hostel",
+      "area": "Ratchathewi, Bangkok",
+      "address": "12 Example Road, Ratchathewi, Bangkok, Thailand",
+      "nights": ["2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01"],
+      "checkIn": "14:00–21:00",
+      "checkOut": "12:00",
+      "checkOutDate": "2026-12-02",
+      "room": "2 beds in one dorm",
+      "perks": "Free breakfast 08:00–11:00; 1 min to BTS Ratchathewi; luggage storage",
+      "watchOut": "Only 28–29 Nov were booked: add the nights of 30 Nov and 1 Dec (pay on the Travel card). On 2 Dec leave bags at the desk after the 12:00 check-out."
+    }
+  ],
+  "budget": {
+    "low": 17000,
+    "high": 20000,
+    "currency": "THB"
+  },
+  "countryCodes": ["TH"]
+}

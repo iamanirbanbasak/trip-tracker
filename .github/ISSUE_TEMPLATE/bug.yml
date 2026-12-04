@@ -1,0 +1,17 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone and browser
+      placeholder: iPhone 15, Safari, iOS 19
+  - type: markdown
+    attributes:
+      value: Please leave out personal details (names, emails, booking codes, phone numbers).

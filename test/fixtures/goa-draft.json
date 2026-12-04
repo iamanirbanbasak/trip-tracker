@@ -1,0 +1,57 @@
+{
+  "name": "Goa long weekend",
+  "homeTimeZone": "Asia/Kolkata",
+  "homeCurrency": "INR",
+  "spendCurrencies": [],
+  "travellers": [{ "name": "Asha Rao" }, { "name": "Dev" }],
+  "countryCodes": ["IN"],
+  "days": [
+    {
+      "date": "2027-01-10",
+      "title": "Fly to Goa",
+      "place": "Kolkata → Goa",
+      "timeZone": "Asia/Kolkata",
+      "items": [
+        { "time": "06:10", "text": "Flight 6E 123 to Goa" },
+        { "time": null, "label": "Evening", "text": "Baga beach" }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "title": "Old Goa",
+      "place": "Panaji",
+      "items": [
+        {
+          "time": "09:00",
+          "text": "Basilica of Bom Jesus",
+          "needsReview": true,
+          "sourceQuote": "morning: churches"
+        }
+      ]
+    }
+  ],
+  "legs": [
+    {
+      "kind": "flight",
+      "label": "6E 123",
+      "from": "Kolkata (CCU)",
+      "to": "Goa (GOX)",
+      "departDate": "2027-01-10",
+      "departTime": "06:10",
+      "departTimeZone": "Asia/Kolkata",
+      "arriveDate": "2027-01-10",
+      "arriveTime": "08:55",
+      "arriveTimeZone": "Asia/Kolkata"
+    }
+  ],
+  "stays": [
+    {
+      "name": "Sea Breeze Inn",
+      "address": "Calangute, Goa",
+      "firstNight": "2027-01-10",
+      "lastNight": "2027-01-11",
+      "checkIn": "13:00",
+      "checkOut": "11:00"
+    }
+  ]
+}

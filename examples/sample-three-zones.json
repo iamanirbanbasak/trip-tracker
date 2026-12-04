@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "name": "Spring city hop",
+  "homeTimeZone": "Europe/London",
+  "homeCurrency": "GBP",
+  "zoneNames": {},
+  "people": [{ "id": "sam", "name": "Sam" }],
+  "currencies": [
+    { "code": "GBP", "rateToHome": 1, "entry": true },
+    { "code": "EUR", "rateToHome": 0.86, "entry": true },
+    { "code": "AED", "rateToHome": 0.21, "entry": true }
+  ],
+  "wallets": [
+    {
+      "id": "cash-eur",
+      "label": "Euro cash",
+      "shortLabel": "Euro cash",
+      "currency": "EUR",
+      "opening": 300,
+      "owner": "sam"
+    },
+    {
+      "id": "card",
+      "label": "Travel card",
+      "shortLabel": "Card",
+      "currency": "GBP",
+      "entryCurrency": "EUR",
+      "opening": null,
+      "owner": null,
+      "note": "Always pay in the local currency."
+    }
+  ],
+  "categories": [
+    { "id": "food", "label": "Food", "slot": 1 },
+    { "id": "transport", "label": "Travel", "slot": 2 },
+    { "id": "stay", "label": "Stay", "slot": 3 },
+    { "id": "fun", "label": "Sights", "slot": 4 }
+  ],
+  "legs": [
+    {
+      "kind": "train",
+      "label": "Eurostar 9014",
+      "from": "London St Pancras",
+      "to": "Paris Gare du Nord",
+      "departAt": "2026-03-29T11:01:00+01:00",
+      "departZone": "Europe/London",
+      "arriveAt": "2026-03-29T14:20:00+02:00",
+      "arriveZone": "Europe/Paris"
+    },
+    {
+      "kind": "flight",
+      "label": "EK 74",
+      "from": "Paris (CDG)",
+      "to": "Dubai (DXB)",
+      "departAt": "2026-03-30T21:30:00+02:00",
+      "departZone": "Europe/Paris",
+      "arriveAt": "2026-03-31T06:45:00+04:00",
+      "arriveZone": "Asia/Dubai"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-03-28",
+      "title": "London warm-up",
+      "place": "London",
+      "timeZone": "Europe/London",
+      "items": [
+        { "label": "10:00", "at": 600, "text": "Borough Market brunch" },
+        { "label": "Evening", "at": 1140, "text": "South Bank walk" }
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "title": "Train to Paris (clocks go forward)",
+      "place": "London → Paris",
+      "timeZone": "Europe/London",
+      "items": [
+        { "label": "09:30", "at": 570, "text": "Check out, walk to St Pancras" },
+        { "label": "11:01", "at": 661, "text": "Eurostar to Paris" },
+        {
+          "label": "14:20",
+          "at": 860,
+          "timeZone": "Europe/Paris",
+          "text": "Arrive Gare du Nord, metro to the hotel"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-30",
+      "title": "Paris, night flight",
+      "place": "Paris",
+      "timeZone": "Europe/Paris",
+      "items": [
+        { "label": "09:00", "at": 540, "text": "Louvre (book a slot)" },
+        { "label": "18:30", "at": 1110, "text": "RER B to CDG" },
+        { "label": "21:30", "at": 1290, "text": "EK 74 to Dubai" }
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "title": "Dubai",
+      "place": "Dubai",
+      "timeZone": "Asia/Dubai",
+      "items": [
+        { "label": "06:45", "at": 405, "text": "Land at DXB, metro to the hotel" },
+        { "label": "Evening", "at": 1080, "text": "Dubai Creek abra ride" }
+      ]
+    }
+  ],
+  "stays": [
+    {
+      "id": "london-hostel",
+      "name": "Thameside Hostel",
+      "area": "Southwark, London",
+      "address": "1 Example Street, London SE1, United Kingdom",
+      "nights": ["2026-03-28"],
+      "checkIn": "15:00",
+      "checkOut": "10:00",
+      "checkOutDate": "2026-03-29",
+      "room": "Dorm bed",
+      "perks": "Lockers, kitchen",
+      "watchOut": "Bring a padlock."
+    },
+    {
+      "id": "paris-hotel",
+      "name": "Hôtel Exemple",
+      "area": "10th arrondissement, Paris",
+      "address": "2 Rue Exemple, 75010 Paris, France",
+      "nights": ["2026-03-29"],
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "checkOutDate": "2026-03-30",
+      "room": "Single room",
+      "perks": "Luggage storage",
+      "watchOut": "Leave bags at the desk until the evening flight."
+    },
+    {
+      "id": "dubai-hotel",
+      "name": "Creekside Inn",
+      "area": "Deira, Dubai",
+      "address": "3 Example Road, Deira, Dubai, United Arab Emirates",
+      "nights": ["2026-03-31"],
+      "checkIn": "14:00",
+      "checkOut": "12:00",
+      "checkOutDate": "2026-04-01",
+      "room": "Single room",
+      "perks": "Early check-in on request",
+      "watchOut": "You land at 06:45; ask to leave bags."
+    }
+  ],
+  "countryCodes": ["GB", "FR", "AE"]
+}
