@@ -75,4 +75,18 @@ describe('SQL expense store', () => {
     await expect(store.create('trip-b', input, ID)).rejects.toThrow(ExpenseNotFoundError)
     expect(await store.list('trip-b')).toEqual([])
   })
+
+  it('stops a capped create at the limit but still returns a saved repeat', async () => {
+    const first = await store.createCapped('trip-a', input, ID, 1)
+    expect(first).not.toBeNull()
+    expect(await store.createCapped('trip-a', input, crypto.randomUUID(), 1)).toBeNull()
+    expect(await store.createCapped('trip-a', input, ID, 1)).toEqual(first)
+    expect(await store.list('trip-a')).toHaveLength(1)
+  })
+
+  it("never returns another trip's expense for a colliding id, capped or not", async () => {
+    await store.createCapped('trip-a', { ...input, note: 'private' }, ID, 10)
+    await expect(store.createCapped('trip-b', input, ID, 10)).rejects.toThrow(ExpenseNotFoundError)
+    expect(await store.list('trip-b')).toEqual([])
+  })
 })

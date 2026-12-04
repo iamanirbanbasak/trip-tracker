@@ -83,17 +83,17 @@ export const makeTripRoutes = (deps: () => RouteDeps, limits: Limits = DEFAULT_L
           if (!parsed.ok) return parsed.response
           const { trip, personId } = parsed.value
           if (unknownPerson(trip, personId)) return PERSON_422()
-          const owned = (await d.trips.listForUser(user.id)).filter((t) => t.role === 'owner')
-          if (owned.length >= limits.tripsPerUser) {
+          const record: TripRecord | null = await d.trips.createCapped(
+            { userId: user.id, email: user.email },
+            trip,
+            personId,
+            limits.tripsPerUser,
+          )
+          if (!record) {
             return LIMIT_409(
               `You can own up to ${limits.tripsPerUser} trips. Delete an old one to make room.`,
             )
           }
-          const record: TripRecord = await d.trips.create(
-            { userId: user.id, email: user.email },
-            trip,
-            personId,
-          )
           return NextResponse.json({ trip: record }, { status: 201 })
         }),
     },
@@ -220,11 +220,15 @@ export const makeTripRoutes = (deps: () => RouteDeps, limits: Limits = DEFAULT_L
           if (!parsed.ok) return parsed.response
           const { id, ...input } = parsed.value
           // A repeat of a saved expense (an offline phone re-sending) is never refused.
-          const { total, has } = await d.expenses.count(tripId, id)
-          if (!has && total >= limits.expensesPerTrip) {
+          const expense = await d.expenses.createCapped(
+            tripId,
+            input,
+            id ?? crypto.randomUUID(),
+            limits.expensesPerTrip,
+          )
+          if (!expense) {
             return LIMIT_409(`A trip can have up to ${limits.expensesPerTrip} expenses.`)
           }
-          const expense = await d.expenses.create(tripId, input, id)
           return NextResponse.json({ expense }, { status: 201 })
         }),
     },
