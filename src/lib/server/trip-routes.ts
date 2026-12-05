@@ -6,6 +6,7 @@ import { idsStillInUse } from '../trip/in-use'
 import { tripSchema, type Trip } from '../trip/schema'
 import { requireTripAccess, type RouteDeps } from './access'
 import { errorResponse, parseBody } from './http'
+import { normalizeEmail } from './identity'
 import type { TripRecord } from './trip-store'
 
 type Ctx<P> = { params: Promise<P> }
@@ -33,10 +34,28 @@ const PERSON_422 = () =>
   )
 
 /**
+ * How much one account can store, so a single person (or a runaway script) can't fill
+ * the free database for everyone. Generous for real trips.
+ */
+export interface Limits {
+  tripsPerUser: number
+  expensesPerTrip: number
+  membersPerTrip: number
+}
+
+export const DEFAULT_LIMITS: Limits = {
+  tripsPerUser: 50,
+  expensesPerTrip: 5000,
+  membersPerTrip: 30,
+}
+
+const LIMIT_409 = (error: string) => NextResponse.json({ error }, { status: 409 })
+
+/**
  * Every trip and expense handler. `deps` is read per request, so production can
  * connect lazily and tests can pass in-memory stores and a stub user.
  */
-export const makeTripRoutes = (deps: () => RouteDeps) => {
+export const makeTripRoutes = (deps: () => RouteDeps, limits: Limits = DEFAULT_LIMITS) => {
   const run = async (work: () => Promise<NextResponse>): Promise<NextResponse> => {
     try {
       return await work()
@@ -64,11 +83,17 @@ export const makeTripRoutes = (deps: () => RouteDeps) => {
           if (!parsed.ok) return parsed.response
           const { trip, personId } = parsed.value
           if (unknownPerson(trip, personId)) return PERSON_422()
-          const record: TripRecord = await d.trips.create(
+          const record: TripRecord | null = await d.trips.createCapped(
             { userId: user.id, email: user.email },
             trip,
             personId,
+            limits.tripsPerUser,
           )
+          if (!record) {
+            return LIMIT_409(
+              `You can own up to ${limits.tripsPerUser} trips. Delete an old one to make room.`,
+            )
+          }
           return NextResponse.json({ trip: record }, { status: 201 })
         }),
     },
@@ -149,6 +174,11 @@ export const makeTripRoutes = (deps: () => RouteDeps) => {
           const parsed = await parseBody(request, memberBody, 'Check the email address.')
           if (!parsed.ok) return parsed.response
           if (unknownPerson(access.value.record.trip, parsed.value.personId)) return PERSON_422()
+          const members = await d.trips.listMembers(tripId)
+          const already = members.some((m) => m.email === normalizeEmail(parsed.value.email))
+          if (!already && members.length >= limits.membersPerTrip) {
+            return LIMIT_409(`A trip can have up to ${limits.membersPerTrip} people.`)
+          }
           await d.trips.addMember(tripId, parsed.value.email, parsed.value.personId)
           return NextResponse.json({ members: await d.trips.listMembers(tripId) }, { status: 201 })
         }),
@@ -189,7 +219,16 @@ export const makeTripRoutes = (deps: () => RouteDeps) => {
           const parsed = await parseBody(request, schema, 'Check the expense details.')
           if (!parsed.ok) return parsed.response
           const { id, ...input } = parsed.value
-          const expense = await d.expenses.create(tripId, input, id)
+          // A repeat of a saved expense (an offline phone re-sending) is never refused.
+          const expense = await d.expenses.createCapped(
+            tripId,
+            input,
+            id ?? crypto.randomUUID(),
+            limits.expensesPerTrip,
+          )
+          if (!expense) {
+            return LIMIT_409(`A trip can have up to ${limits.expensesPerTrip} expenses.`)
+          }
           return NextResponse.json({ expense }, { status: 201 })
         }),
     },
