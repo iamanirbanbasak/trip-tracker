@@ -3,7 +3,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 
 import type { Expense, ExpenseInput } from '../expense'
-import { neonSql, type SqlTag } from './sql'
+import { neonSql, stmt, withLock, type SqlTag } from './sql'
 
 export class ExpenseNotFoundError extends Error {
   constructor(id: string) {
@@ -25,6 +25,16 @@ export class StorageNotConfiguredError extends Error {
 /** Expenses of one trip at a time; every call is scoped by `tripId`. */
 export interface ExpenseStore {
   list(tripId: string): Promise<Expense[]>
+  /**
+   * Like `create`, but null when the trip already holds `max` expenses. Atomic, so
+   * parallel requests can't overshoot; a repeat of a saved id is never refused.
+   */
+  createCapped(
+    tripId: string,
+    input: ExpenseInput,
+    id: string,
+    max: number,
+  ): Promise<Expense | null>
   /** Idempotent when `id` is given: a repeat in the same trip returns the stored row. */
   create(tripId: string, input: ExpenseInput, id?: string): Promise<Expense>
   update(tripId: string, id: string, input: ExpenseInput): Promise<Expense>
@@ -64,6 +74,32 @@ export const createSqlExpenseStore = (sql: SqlTag): ExpenseStore => ({
     const rows = await sql<ExpenseRow>`
       SELECT * FROM expenses WHERE trip_id = ${tripId} ORDER BY spent_at DESC`
     return rows.map(fromRow)
+  },
+
+  async createCapped(tripId, input, id, max) {
+    const now = new Date().toISOString()
+    const inserted = await withLock<ExpenseRow>(
+      sql,
+      `expenses:${tripId}`,
+      stmt`
+        INSERT INTO expenses
+          (id, trip_id, amount, currency, category, paid_from, logged_by, note,
+           spent_at, created_at, updated_at)
+        SELECT ${id}::text, ${tripId}::text, ${input.amount}::double precision,
+          ${input.currency}::text, ${input.category}::text, ${input.paidFrom}::text,
+          ${input.loggedBy}::text, ${input.note}::text, ${input.spentAt}::timestamptz,
+          ${now}::timestamptz, ${now}::timestamptz
+        WHERE (SELECT count(*) FROM expenses WHERE trip_id = ${tripId}) < ${max}
+        ON CONFLICT (id) DO NOTHING
+        RETURNING *`,
+    )
+    if (inserted.length > 0) return fromRow(inserted[0])
+    // A retry of a save that already landed, an id taken in another trip, or a full trip.
+    const rows = await sql<ExpenseRow & { same_trip: boolean }>`
+      SELECT *, trip_id = ${tripId} AS same_trip FROM expenses WHERE id = ${id}`
+    if (rows.length === 0) return null
+    if (!rows[0].same_trip) throw new ExpenseNotFoundError(id)
+    return fromRow(rows[0])
   },
 
   async create(tripId, input, id = randomUUID()) {

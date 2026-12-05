@@ -1,6 +1,6 @@
 import { tripSchema, type Trip } from '../trip/schema'
 import { newTripId, normalizeEmail } from './identity'
-import type { SqlTag } from './sql'
+import { stmt, withLock, type SqlTag } from './sql'
 
 export type Role = 'owner' | 'member'
 export type TripStatus = 'active' | 'archived'
@@ -61,6 +61,16 @@ export interface TripStore {
     trip: Trip,
     personId: string | null,
   ): Promise<TripRecord>
+  /**
+   * Like `create`, but null when this person already owns `maxOwned` trips. Atomic, so
+   * parallel requests can't overshoot.
+   */
+  createCapped(
+    owner: { userId: string; email: string },
+    trip: Trip,
+    personId: string | null,
+    maxOwned: number,
+  ): Promise<TripRecord | null>
   getForUser(tripId: string, userId: string): Promise<TripRecord | null>
   listForUser(userId: string): Promise<TripSummary[]>
   updateConfig(tripId: string, trip: Trip, expectedUpdatedAt: string): Promise<string>
@@ -112,6 +122,32 @@ export const createTripStore = (sql: SqlTag): TripStore => ({
       )
       SELECT t.id, t.status, t.config, t.updated_at, m.role, m.person_id FROM t, m`
     return toRecord(rows[0])
+  },
+
+  async createCapped(owner, trip, personId, maxOwned) {
+    const id = newTripId()
+    const now = new Date().toISOString()
+    const rows = await withLock<RecordRow>(
+      sql,
+      `trips-owned:${owner.userId}`,
+      stmt`
+        WITH t AS (
+          INSERT INTO trips (id, owner_id, config, schema_version, created_at, updated_at)
+          SELECT ${id}::text, ${owner.userId}::text, ${JSON.stringify(trip)}::jsonb,
+            ${trip.schemaVersion}::int, ${now}::timestamptz, ${now}::timestamptz
+          WHERE (SELECT count(*) FROM trip_members
+                 WHERE user_id = ${owner.userId} AND role = 'owner') < ${maxOwned}
+          RETURNING id, status, config, updated_at
+        ), m AS (
+          INSERT INTO trip_members (trip_id, email, user_id, role, person_id, last_opened_at)
+          SELECT id, ${normalizeEmail(owner.email)}, ${owner.userId}, 'owner', ${personId},
+            ${now}
+          FROM t
+          RETURNING role, person_id
+        )
+        SELECT t.id, t.status, t.config, t.updated_at, m.role, m.person_id FROM t, m`,
+    )
+    return rows.length > 0 ? toRecord(rows[0]) : null
   },
 
   async getForUser(tripId, userId) {
